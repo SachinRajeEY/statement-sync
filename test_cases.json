@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "name": "EIB - Kunooz Savings",
+      "bank_prefix": "EIB",
+      "expected_secret_key": "EIB_KUNOOZ",
+      "file_path": "Bank-AE-EIB/Savings - Kunooz - 123-123456-12/Statements/YOUR_SAMPLE_FILE.pdf",
+      "expected_stmt_ym": "2026-11",
+      "expected_balance": "270.79"
+    },
+    {
+      "name": "EIB - Credit Card 0008",
+      "bank_prefix": "EIB",
+      "expected_secret_key": "EIB_CC_0008",
+      "file_path": "Bank-AE-EIB/Credit Card/Statements/YOUR_SAMPLE_FILE.pdf",
+      "expected_end_date": "2026-11-05",
+      "expected_balance": "596.40"
+    },
+    {
+      "name": "EIB - Credit Card 0006",
+      "bank_prefix": "EIB",
+      "expected_secret_key": "EIB_CC_0006",
+      "file_path": "Bank-AE-EIB/Credit Card/Statements/YOUR_SAMPLE_FILE.pdf",
+      "expected_end_date": "2026-10-12",
+      "expected_balance": "0.00"
+    },
+    {
+      "name": "ENBD - SR Current Account",
+      "bank_prefix": "ENBD",
+      "expected_secret_key": "ENBD_SR_CA",
+      "file_path": "Bank-AE-ENBD/ENBD - SR - AED CA - 123-1234-12/YOUR_SAMPLE_FILE.pdf",
+      "expected_stmt_ym": "2026-10",
+      "expected_balance": "8,353.23"
+    },
+    {
+      "name": "ENBD - SR GBP Currency Passport",
+      "bank_prefix": "ENBD",
+      "expected_secret_key": "ENBD_SR_GBP_CP",
+      "file_path": "Bank-AE-ENBD/YOUR_GBP_CP_FOLDER/YOUR_SAMPLE_FILE.pdf",
+      "expected_stmt_ym": "2026-11",
+      "expected_balance": "0.00"
+    },
+    {
+      "name": "ENBD - SR GBP SmartSaver",
+      "bank_prefix": "ENBD",
+      "expected_secret_key": "ENBD_SR_GBP_SS",
+      "file_path": "Bank-AE-ENBD/YOUR_GBP_SS_FOLDER/YOUR_SAMPLE_FILE.pdf",
+      "expected_start_date": "2026-10-12",
+      "expected_end_date": "2026-11-11",
+      "expected_balance": "0.00"
+    },
+    {
+      "name": "ENBD - SR USD Currency Passport",
+      "bank_prefix": "ENBD",
+      "expected_secret_key": "ENBD_SR_USD_CP",
+      "file_path": "Bank-AE-ENBD/YOUR_USD_CP_FOLDER/YOUR_SAMPLE_FILE.pdf",
+      "expected_stmt_ym": "2026-11",
+      "expected_balance": "0.00"
+    },
+    {
+      "name": "ENBD - SR USD SmartSaver",
+      "bank_prefix": "ENBD",
+      "expected_secret_key": "ENBD_SR_USD_SS",
+      "file_path": "Bank-AE-ENBD/YOUR_USD_SS_FOLDER/YOUR_SAMPLE_FILE.pdf",
+      "expected_start_date": "2026-10-12",
+      "expected_end_date": "2026-11-11",
+      "expected_balance": "0.00"
+    },
+    {
+      "name": "ENBD - Credit Card 2253",
+      "bank_prefix": "ENBD",
+      "expected_secret_key": "ENBD_CC_2253",
+      "file_path": "Bank-AE-ENBD/Credit Card/Statements/YOUR_SAMPLE_FILE.pdf",
+      "expected_end_date": "2026-10-12",
+      "expected_balance": "23.00 Cr"
+    },
+    {
+      "name": "ENBD - Credit Card 4773",
+      "bank_prefix": "ENBD",
+      "expected_secret_key": "ENBD_CC_4773",
+      "file_path": "Bank-AE-ENBD/Credit Card/Statements/YOUR_SAMPLE_FILE.pdf",
+      "expected_end_date": "2026-11-25",
+      "expected_balance": "14.85"
+    },
+    {
+      "name": "ADCB - Credit Card 7517",
+      "bank_prefix": "ADCB",
+      "expected_secret_key": "ADCB_CC_7517",
+      "file_path": "Bank-AE-ADCB/Credit Card/Statements/YOUR_SAMPLE_FILE.pdf",
+      "expected_end_date": "2026-11-15",
+      "expected_balance": "0.00"
+    },
+    {
+      "name": "FAB - SR FABOne AED Savings",
+      "bank_prefix": "FAB",
+      "expected_secret_key": "FAB_SR_FABOne_Svg",
+      "file_path": "Bank-AE-FAB/Account - AED - FABOne - 123-123-1231234-00-1/267-100-3474288-00-1 - 2026-11 - AED 3,587.76.pdf",
+      "expected_start_date": "2026-11-01",
+      "expected_end_date": "2026-11-30",
+      "expected_stmt_ym": "2026-11",
+      "expected_balance": "3,587.76"
+    },
+    {
+      "name": "FAB - SR EUR Savings",
+      "bank_prefix": "FAB",
+      "expected_secret_key": "FAB_SR_EUR_SVG",
+      "file_path": "Bank-AE-FAB/YOUR_EUR_SVG_FOLDER/267-600-3474288-00-3 - 2026-11-01 to 2026-11-30 - EUR 543.73.pdf",
+      "expected_start_date": "2026-11-01",
+      "expected_end_date": "2026-11-30",
+      "expected_balance": "543.73"
+    }
+  ]
+}

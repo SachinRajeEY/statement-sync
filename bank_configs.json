@@ -1,0 +1,620 @@
+{
+  "banks": [
+    {
+      "prefix": "EIB",
+      "gmail_label": "Banks/Bank-AE-EIB",
+      "keywords": "subject:(statement OR eStatement OR \"e-Statement\" OR \"Account Summary\") -subject:(\"Key Facts\")",
+      "fallback_folder": "Banks/Bank-AE-EIB/Unmatched",
+      "fallback_template": "{prefix} - {account_display} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "gmail_id": "sachinvraje",
+          "secret_key": "EIB_KUNOOZ",
+          "filename_template": "{prefix} - {account_prefix} {account_display} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*-\\s*(\\d{1,2}/\\d{1,2}/\\d{4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Balance.*?\\n.*?([A-Z]{3})\\s+NA\\s+[\\d,.]+\\s+[\\d,.]+\\s+([-+]?[\\d,]+\\.\\d{2})"
+            ]
+          }
+        },
+        {
+          "gmail_id": "sachinvraje",
+          "secret_key": "EIB_CC_0008",
+          "filename_template": "{prefix} - {account_prefix} - {stmt_date} - {account_display} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "\\b(\\d{1,2}(?:st|nd|rd|th)\\s+[A-Za-z]{3,9}\\s+\\d{4})\\b.*?\\b(\\d{1,2}(?:st|nd|rd|th)\\s+[A-Za-z]{3,9}\\s+\\d{4})\\b"
+            ],
+            "balance_patterns": [
+              "[\\d,]+\\.\\d{2}\\s+[\\d,]+\\.\\d{2}\\s+[\\d,]+\\.\\d{2}\\s+\\d{2}/\\d{2}/\\d{2,4}\\s+([-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?)\\s+[-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?\\s+[-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?"
+            ]
+          }
+        },
+        {
+          "gmail_id": "sachinvraje",
+          "secret_key": "EIB_CC_0006",
+          "filename_template": "{prefix} - {account_prefix} - {stmt_date} - {account_display} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "\\b(\\d{1,2}(?:st|nd|rd|th)\\s+[A-Za-z]{3,9}\\s+\\d{4})\\b.*?\\b(\\d{1,2}(?:st|nd|rd|th)\\s+[A-Za-z]{3,9}\\s+\\d{4})\\b"
+            ],
+            "balance_patterns": [
+              "[\\d,]+\\.\\d{2}\\s+[\\d,]+\\.\\d{2}\\s+[\\d,]+\\.\\d{2}\\s+\\d{2}/\\d{2}/\\d{2,4}\\s+([-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?)\\s+[-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?\\s+[-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "ENBD",
+      "gmail_label": "Banks/Bank-AE-ENBD",
+      "keywords": "subject:(statement OR eStatement OR \"e-Statement\" OR \"Account Summary\") -subject:(\"Key Facts\")",
+      "fallback_folder": "Banks/Bank-AE-ENBD/Unmatched",
+      "fallback_template": "{prefix} - {account_display} - {period_human} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "secret_key": "ENBD_SR_CA",
+          "filename_template": "{prefix} - {account_prefix} - {account_display} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*-\\s*(\\d{1,2}/\\d{1,2}/\\d{4})"
+            ],
+            "balance_patterns": [],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_SR_GBP_CP",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {account_display} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*-\\s*(\\d{1,2}/\\d{1,2}/\\d{4})"
+            ],
+            "balance_patterns": [],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_SR_GBP_SS",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {account_display} - {period_human} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_SR_USD_CP",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {account_display} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*-\\s*(\\d{1,2}/\\d{1,2}/\\d{4})"
+            ],
+            "balance_patterns": [],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_SR_USD_SS",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {account_display} - {period_human} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_MR_SA",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {account_display} - {period_human} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*-\\s*(\\d{1,2}/\\d{1,2}/\\d{4})"
+            ],
+            "balance_patterns": [],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_KR_SA",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {period_human} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*-\\s*(\\d{1,2}/\\d{1,2}/\\d{4})"
+            ],
+            "balance_patterns": [],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_KR_SS",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {period_human} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*-\\s*(\\d{1,2}/\\d{1,2}/\\d{4})"
+            ],
+            "balance_patterns": [],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_KR_GBP_CP",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*-\\s*(\\d{1,2}/\\d{1,2}/\\d{4})"
+            ],
+            "balance_patterns": [],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_KR_GBP_SS",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {period_human} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_KR_USD_CP",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}/\\d{1,2}/\\d{4})\\s*-\\s*(\\d{1,2}/\\d{1,2}/\\d{4})"
+            ],
+            "balance_patterns": [],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_KR_USD_SS",
+          "filename_template": "{prefix} - {holder_initials} - {account_prefix} - {period_human} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ENBD_CC_2253",
+          "filename_template": "{prefix} - {account_prefix} - {stmt_date} - {account_display} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}-[A-Za-z]{3}-\\d{2,4})\\s+to\\s+(\\d{1,2}-[A-Za-z]{3}-\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "^\\s*([-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?)(?:\\s+[-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?){4}\\s+([-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?)\\s*$"
+            ]
+          }
+        },
+        {
+          "secret_key": "ENBD_CC_4773",
+          "filename_template": "{prefix} - {account_prefix} - {stmt_date} - {account_display} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}-[A-Za-z]{3}-\\d{2,4})\\s+to\\s+(\\d{1,2}-[A-Za-z]{3}-\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "^\\s*([-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?)(?:\\s+[-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?){4}\\s+([-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?)\\s*$"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "ADCB",
+      "gmail_label": "Banks/Bank-AE-ADCB",
+      "keywords": "subject:(statement OR eStatement OR \"e-Statement\" OR \"Account Summary\") -subject:(\"Key Facts\")",
+      "fallback_folder": "Bank-AE-ADCB/Unmatched",
+      "fallback_template": "{prefix} - {account_display} - {period_human} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "secret_key": "ADCB_CC_7517",
+          "filename_template": "{prefix} - {account_prefix} - {stmt_date} - {account_display} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "XXXXXXXXXXXX7517\\s*\\n\\s*(\\d{2}/\\d{2}/\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "^\\s*([-+]?[\\d,]+\\.\\d{2}(?:\\s*Cr)?)\\s*\\n\\s*[\\d,]+\\.\\d{2}\\s*\\n\\s*[\\d,]+\\.\\d{2}\\s*$"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "FAB",
+      "gmail_label": "Banks/Bank-AE-FAB",
+      "keywords": "subject:(statement OR eStatement OR \"e-Statement\" OR \"Account Summary\") -subject:(\"Key Facts\")",
+      "fallback_folder": "Bank-AE-FAB/Unmatched",
+      "fallback_template": "{prefix} - {account_display} - {period_human} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "secret_key": "FAB_SR_FABOne_Svg",
+          "filename_template": "{account_display} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})\\s+TO\\s+(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Book\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ]
+          }
+        },
+        {
+          "secret_key": "FAB_SR_EUR_SVG",
+          "filename_template": "{account_display} - {period_human} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})\\s+TO\\s+(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Book\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "MASHREQ",
+      "gmail_label": "Banks/Bank-AE-Mashreq",
+      "keywords": "subject:(statement OR eStatement OR \"e-Statement\" OR \"Account Summary\") -subject:(\"Key Facts\")",
+      "fallback_folder": "Bank-AE-Mashreq/Unmatched",
+      "fallback_template": "{prefix} - Consolidated - {stmt_ym} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "secret_key": "MASHREQ_SR_CONSOLIDATED",
+          "filename_template": "{account_display} - {stmt_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "(?:Total\\s+Closing\\s+Balance|Closing\\s+Balance|Total\\s+Balance)\\s*(?:\\(([A-Z]{3})\\))?\\s*:?\\s*([A-Z]{3})?\\s*([-+]?[\\d,]+\\.\\d{2})"
+            ]
+          }
+        },
+        {
+          "secret_key": "MASHREQ_KR_CONSOLIDATED",
+          "filename_template": "{account_display} - {stmt_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*(\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "(?:Total\\s+Closing\\s+Balance|Closing\\s+Balance|Total\\s+Balance)\\s*(?:\\(([A-Z]{3})\\))?\\s*:?\\s*([A-Z]{3})?\\s*([-+]?[\\d,]+\\.\\d{2})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "AXIS",
+      "gmail_label": "Banks/Bank-IN-Axis",
+      "keywords": "\"One Glance\"",
+      "fallback_folder": "Bank-IN-Axis/Unmatched",
+      "fallback_template": "{prefix} - Consolidated - {stmt_ym} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "secret_key": "AXIS_KS_873794442",
+          "filename_template": "{account_display} - {stmt_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "period\\s+from\\s*:?\\s*(\\d{2}-\\d{2}-\\d{4})\\s+to\\s+(\\d{2}-\\d{2}-\\d{4})"
+            ],
+            "balance_patterns": [
+              "(?:Total\\s+Closing\\s+Balance|Closing\\s+Balance|Total\\s+Balance)\\s*(?:\\(([A-Z]{3})\\))?\\s*:?\\s*([A-Z]{3})?\\s*([-+]?[\\d,]+\\.\\d{2})"
+            ],
+            "use_last_ledger_cr_dr": true
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "ICICI",
+      "gmail_label": "Banks/Bank-IN-ICICI",
+      "keywords": "subject:(statement OR eStatement OR \"e-Statement\" OR \"Account Summary\") -subject:(\"Key Facts\")",
+      "fallback_folder": "Bank-IN-ICICI/Unmatched",
+      "fallback_template": "{prefix} - {account_display} - {stmt_ym}.pdf",
+      "accounts": [
+        {
+          "secret_key": "ICICI_SK_502133155",
+          "filename_template": "{prefix} - {account_display} - {account_prefix} - {stmt_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(?:for\\s+the\\s+period|Statement\\s+Period)\\s*:?\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "ICICI_SK_585587706",
+          "filename_template": "{prefix} - {account_prefix} - {stmt_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(?:for\\s+the\\s+period|Statement\\s+Period)\\s*:?\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ],
+            "use_last_ledger_cr_dr": true
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "IDFC First",
+      "gmail_label": "Banks/Bank-IN-IDFCFirst",
+      "keywords": "subject:(statement OR eStatement OR \"e-Statement\" OR \"Account Summary\") -subject:(\"Key Facts\")",
+      "fallback_folder": "Bank-IN-IDFC First/Unmatched",
+      "fallback_template": "{prefix} - {account_display} - {stmt_ym}.pdf",
+      "accounts": [
+        {
+          "secret_key": "IDFC_SK_5876145830",
+          "filename_template": "Statement - {stmt_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(?:for\\s+the\\s+period|Statement\\s+Period)\\s*:?\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "IDFC_KS_6147026019",
+          "filename_template": "Statement - {stmt_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(?:for\\s+the\\s+period|Statement\\s+Period)\\s*:?\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ],
+            "use_last_ledger_cr_dr": true
+          }
+        },
+        {
+          "secret_key": "IDFC_MS_6561702010",
+          "filename_template": "Statement - {stmt_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(?:for\\s+the\\s+period|Statement\\s+Period)\\s*:?\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})\\s*(?:to|-|–)\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}[\\s/-](?:[A-Za-z]{3,9}|\\d{1,2})[\\s/-]\\d{2,4})"
+            ],
+            "balance_patterns": [
+              "Closing\\s+Balance[\\s\\S]{0,40}?([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ],
+            "use_last_ledger_cr_dr": true
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "ETISALAT",
+      "gmail_label": "Dubai/Etisalat",
+      "keywords": "subject:\"Your etisalat statement\"",
+      "fallback_folder": "UAE Govt/UAE - Etisalat/Unmatched",
+      "fallback_template": "{prefix} - {account_display} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "secret_key": "ETISALAT_0503501891",
+          "filename_template": "{account_display} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "Bill\\s+period\\s+(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})\\s*-\\s*(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})"
+            ],
+            "balance_patterns": [
+              "Current\\s+month\\s+charges\\s*\\(including\\s+VAT\\s+5%\\)\\s+([-+]?[\\d,]+\\.\\d{2})"
+            ]
+          }
+        },
+        {
+          "secret_key": "ETISALAT_0503453878",
+          "filename_template": "{account_display} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "Bill\\s+period\\s+(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})\\s*-\\s*(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})"
+            ],
+            "balance_patterns": [
+              "Current\\s+month\\s+charges\\s*\\(including\\s+VAT\\s+5%\\)\\s+([-+]?[\\d,]+\\.\\d{2})"
+            ]
+          }
+        },
+        {
+          "secret_key": "ETISALAT_042981276",
+          "filename_template": "{account_display} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "Bill\\s+period\\s+(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})\\s*-\\s*(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})"
+            ],
+            "balance_patterns": [
+              "Current\\s+month\\s+charges\\s*\\(including\\s+VAT\\s+5%\\)\\s+([-+]?[\\d,]+\\.\\d{2})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "DEWA",
+      "gmail_label": "Dubai/DEWA",
+      "keywords": "subject:\"DEWA Green Bill\"",
+      "fallback_folder": "UAE Govt/UAE - DEWA/Unmatched",
+      "fallback_template": "{prefix} {stmt_ym} - {account_prefix} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "secret_key": "DEWA_V694_HAYAT",
+          "filename_template": "{prefix} {stmt_ym} - {account_prefix} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "Period\\s*:?[\\s\\S]{0,30}?(\\d{1,2}/\\d{1,2}/\\d{4})\\s*to\\s*(\\d{1,2}/\\d{1,2}/\\d{4})"
+            ],
+            "balance_patterns": [
+              "Current\\s+month\\s+total:\\s+([-+]?[\\d,]+\\.\\d{2})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "DIB",
+      "gmail_label": "Banks/Bank-AE-DIB",
+      "portal_only": true,
+      "fallback_folder": "Banks/Bank-AE-DIB/Unmatched",
+      "fallback_template": "{prefix} - {stmt_date} - {account} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "secret_key": "DIB_CC_2536",
+          "keywords": "subject:\"Your Credit Card Interactive e-Statement\"",
+          "filename_template": "{prefix} - {account_prefix} - {stmt_date} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{2}/\\d{2}/\\d{4})\\s+[\\d,]+\\.\\d{2}\\s+[\\d,]+\\.\\d{2}\\s+[\\d,]+\\.\\d{2}\\s+\\d{2}/\\d{2}/\\d{4}"
+            ],
+            "balance_patterns": [
+              "\\d{2}/\\d{2}/\\d{4}\\s+[\\d,]+\\.\\d{2}\\s+([-+]?[\\d,]+\\.\\d{2})\\s+[\\d,]+\\.\\d{2}\\s+\\d{2}/\\d{2}/\\d{4}"
+            ]
+          }
+        },
+        {
+          "secret_key": "DIB_HF_MF190105",
+          "keywords": "subject:\"Home Finance iStatement\"",
+          "download_in_iframe": true,
+          "filename_template": "Home Finance Statement - V694 Hayat - {period_human} - {account_display}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "FROM\\s*:?\\s*(\\d{2}-[A-Za-z]{3}-\\d{4})\\s+TO\\s*:?\\s*(\\d{2}-[A-Za-z]{3}-\\d{4})"
+            ],
+            "balance_patterns": [
+              "Total\\s+Outstanding\\s+([-+]?[\\d,]+\\.\\d{2})"
+            ]
+          }
+        },
+        {
+          "secret_key": "DIB_AF_TESLA21702",
+          "disabled": true,
+          "keywords": "subject:\"DIB Finance eStatement\"",
+          "capture_route": "**/L/doc*",
+          "split_pages": true,
+          "filename_template": "Statement - {stmt_ym} - {currency} {installment_fmt} - Balance Principal {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{2}/\\d{2}/\\d{4})\\s+To\\s+[^\\d\\n]*?(\\d{2}/\\d{2}/\\d{4})"
+            ],
+            "balance_patterns": [
+              "OUTSTANDING\\s+PRINCIPAL[^\\n]*\\n[^\\n]*?AED\\s+([-+]?[\\d,]+\\.\\d{2})"
+            ],
+            "extra_patterns": {
+              "installment_fmt": "001MO41223631002\\s+AED\\s+[\\d,]+\\.\\d{2}\\s+([-+]?[\\d,]+\\.\\d{2})"
+            }
+          }
+        },
+        {
+          "secret_key": "DIB_AF_BYD13543",
+          "keywords": "subject:\"DIB Finance eStatement\"",
+          "capture_route": "**/L/doc*",
+          "split_pages": true,
+          "filename_template": "Statement - {stmt_ym} - {currency} {installment_fmt} - Balance Principal {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "(\\d{2}/\\d{2}/\\d{4})\\s+To\\s+[^\\d\\n]*?(\\d{2}/\\d{2}/\\d{4})"
+            ],
+            "balance_patterns": [
+              "OUTSTANDING\\s+PRINCIPAL[^\\n]*\\n[^\\n]*?AED\\s+([-+]?[\\d,]+\\.\\d{2})"
+            ],
+            "extra_patterns": {
+              "installment_fmt": "025MO41242880001\\s+AED\\s+[\\d,]+\\.\\d{2}\\s+([-+]?[\\d,]+\\.\\d{2})"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "SALIK",
+      "portal_only": true,
+      "fallback_folder": "UAE Govt/UAE - Salik/Unmatched",
+      "fallback_template": "{prefix} - {stmt_ym} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "secret_key": "SALIK_32826938",
+          "must_contain": "Monthly Statements",
+          "filename_template": "Statement - {stmt_ym} - Start {currency} {start_fmt} - Add {add_fmt} - Trips {trips_fmt} - Parking {parking_fmt} - Used {used_fmt} - End {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "For\\s+the\\s+Month,\\s*Year:\\s*([A-Za-z]+,\\s*\\d{4})"
+            ],
+            "balance_patterns": [
+              "End\\s+Balance\\s*\\(AED\\)\\s+([-+]?[\\d,]+\\.\\d{2})"
+            ],
+            "extra_patterns": {
+              "start_fmt": "Start\\s+Balance\\s*\\(AED\\)\\s+([-+]?[\\d,]+\\.\\d{2})",
+              "end_fmt": "End\\s+Balance\\s*\\(AED\\)\\s+([-+]?[\\d,]+\\.\\d{2})",
+              "add_fmt": "Total\\s+Payments\\s+Amount\\s*\\(AED\\)[ \\t]+(\\(?[-+]?[\\d,]+\\.\\d{2}\\)?)"
+            },
+            "extra_defaults": {
+              "start_fmt": "0.00",
+              "end_fmt": "0.00",
+              "add_fmt": "0.00"
+            },
+            "extra_row_rules": {
+              "trips_fmt": {
+                "pattern": "^\\s*\\d{2}-[A-Za-z]{3}-20\\d{2}\\s+\\d{2}:\\d{2}:\\d{2}\\s+(?:AM|PM)\\b[^\\n]*?\\b([\\d,]+\\.\\d{2})\\s*$",
+                "exclude_regex": "Parking",
+                "mode": "count"
+              },
+              "parking_fmt": {
+                "pattern": "^\\s*\\d{2}-[A-Za-z]{3}-20\\d{2}\\s+\\d{2}:\\d{2}:\\d{2}\\s+(?:AM|PM)\\b[^\\n]*?\\b([\\d,]+\\.\\d{2})\\s*$",
+                "include_regex": "Parking",
+                "mode": "sum"
+              }
+            },
+            "extra_formulas": {
+              "used_fmt": "start_plus_add_minus_end"
+            }
+          }
+        },
+        {
+          "secret_key": "SALIK_TAX_32826938",
+          "must_contain": "Tax Invoice",
+          "filename_template": "Tax Invoice - {stmt_ym} - Total {total_fmt} - Tax {tax_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "Tax\\s+Invoice\\s+for\\s+the\\s+period\\s+\\d{2}\\s+[A-Za-z]{3}\\s+\\d{4}\\D+(\\d{2}\\s+[A-Za-z]{3}\\s+\\d{4})"
+            ],
+            "extra_patterns": {
+              "total_fmt": "Total\\s+Amount\\s+incl\\.\\s*VAT\\s*\\(AED\\):?[ \\t]+([-+]?[\\d,]+\\.\\d{2})",
+              "tax_fmt": "Total\\s+VAT\\s+Amount\\s*\\(AED\\):?[ \\t]+([-+]?[\\d,]+\\.\\d{2})"
+            },
+            "extra_defaults": {
+              "total_fmt": "0.00",
+              "tax_fmt": "0.00"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
