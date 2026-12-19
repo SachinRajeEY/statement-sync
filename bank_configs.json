@@ -351,7 +351,7 @@
           }
         },
         {
-          "secret_key": "ICICI_SK_585587706",
+          "secret_key": "ICICI_SM_585587706",
           "filename_template": "{prefix} - {account_prefix} - {stmt_ym}.pdf",
           "parser_rules": {
             "date_patterns": [
@@ -612,6 +612,132 @@
               "total_fmt": "0.00",
               "tax_fmt": "0.00"
             }
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "HSBC",
+      "gmail_label": "Banks/Bank-AE-HSBC",
+      "keywords": "subject:(HSBC EMAIL NOTIFICATION FOR E-STATEMENT)",
+      "fallback_folder": "Banks/Bank-AE-HSBC/Unmatched",
+      "fallback_template": "{prefix} - {account_display} - {stmt_date} - {currency} {balance_fmt}.pdf",
+      "accounts": [
+        {
+          "secret_key": "HSBC_CC_0757",
+          "must_contain": "Credit Card Statement",
+          "masked_numbers": ["0757"],
+          "filename_template": "{prefix} {account_prefix} - {stmt_date} - {account_display} - {currency} {balance_fmt}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "From\\s+(\\d{2}\\s+[A-Za-z]+\\s+\\d{2})\\s+to\\s+(\\d{2}\\s+[A-Za-z]+\\s+\\d{2})"
+            ],
+            "balance_patterns": [
+              "Total Outstanding on Statement Date\\*[\\s\\S]*?([A-Z]{3})\\s*([-+]?[\\d,]+\\.\\d{2}(?:\\s*(?:Cr|Dr))?)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "AXIS_TDS",
+      "keywords": "from:(noreply@axis.bank.in OR noreply@axisbank.com) subject:\"TDS CERTIFICATE FOR\"",
+      "fallback_folder": "Banks/Bank-IN-Axis/Customer ID 873794442/Unmatched",
+      "fallback_template": "Form 16A - {start_ym} to {end_ym}.pdf",
+      "accounts": [
+        {
+          "secret_key": "AXIS_TDS_NRO",
+          "masked_numbers": ["MUMU05151G"],
+          "filename_template": "Form 16A - {account_prefix} - {start_ym} to {end_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "From\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})\\s+To\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})",
+              "Period[\\s\\S]{0,40}?(\\d{2}-[A-Za-z]{3}-\\d{4})[\\s\\S]{0,20}?(\\d{2}-[A-Za-z]{3}-\\d{4})"
+            ]
+          }
+        },
+        {
+          "secret_key": "AXIS_TDS_NRO_PIS",
+          "masked_numbers": ["MUMU04757E"],
+          "filename_template": "Form 16A - {account_prefix} - {start_ym} to {end_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "From\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})\\s+To\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})",
+              "Period[\\s\\S]{0,40}?(\\d{2}-[A-Za-z]{3}-\\d{4})[\\s\\S]{0,20}?(\\d{2}-[A-Za-z]{3}-\\d{4})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "ICICI_TDS",
+      "split_by_account": true,
+      "ignore_text_regex": "Frequently Asked Questions \\(FAQs\\)",
+      "keywords": "from:(tdscertificate@icici.bank.in OR tdscertificate@icicibank.com) subject:\"TDS certificate\"",
+      "fallback_folder": "Banks/Bank-IN-ICICI/Unmatched",
+      "fallback_template": "Form 16A - {start_date} to {end_date}.pdf",
+      "accounts": [
+        {
+          "secret_key": "ICICI_TDS_502133155",
+          "masked_numbers": ["502133155"],
+          "filename_template": "Form 16A - {account_display} - {start_date} to {end_date}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "period(?:\\s+of)?\\s+([A-Za-z]+\\s+\\d{1,2},\\s*\\d{4})\\s+to\\s+([A-Za-z]+\\s+\\d{1,2},\\s*\\d{4})",
+              "From\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})\\s+To\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})"
+            ]
+          }
+        },
+        {
+          "secret_key": "ICICI_TDS_585587706",
+          "masked_numbers": ["585587706"],
+          "filename_template": "Form 16A - {account_display} - {start_date} to {end_date}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "period(?:\\s+of)?\\s+([A-Za-z]+\\s+\\d{1,2},\\s*\\d{4})\\s+to\\s+([A-Za-z]+\\s+\\d{1,2},\\s*\\d{4})",
+              "From\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})\\s+To\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prefix": "IDFC_TDS",
+      "keywords": "from:(advices@idfcfirst.bank.in OR advices@idfcfirstbank.com) subject:\"TDS certificate\"",
+      "fallback_folder": "Banks/Bank-IN-IDFC First/Unmatched",
+      "fallback_template": "Form 16A - {start_ym} to {end_ym}.pdf",
+      "accounts": [
+        {
+          "secret_key": "IDFC_TDS_SACHIN",
+          "masked_numbers": ["SACHIN VIJAYKUMAR RAJE", "AHDPR8784Q"],
+          "filename_template": "Form 16A - {start_ym} to {end_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "From\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})\\s+To\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})",
+              "Period[\\s\\S]{0,40}?(\\d{2}-[A-Za-z]{3}-\\d{4})[\\s\\S]{0,20}?(\\d{2}-[A-Za-z]{3}-\\d{4})"
+            ]
+          }
+        },
+        {
+          "secret_key": "IDFC_TDS_MAYURI",
+          "masked_numbers": ["MAYURI"],
+          "filename_template": "Form 16A - {start_ym} to {end_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "From\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})\\s+To\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})",
+              "Period[\\s\\S]{0,40}?(\\d{2}-[A-Za-z]{3}-\\d{4})[\\s\\S]{0,20}?(\\d{2}-[A-Za-z]{3}-\\d{4})"
+            ]
+          }
+        },
+        {
+          "secret_key": "IDFC_TDS_KETAKI",
+          "masked_numbers": ["KETAKI"],
+          "filename_template": "Form 16A - {start_ym} to {end_ym}.pdf",
+          "parser_rules": {
+            "date_patterns": [
+              "From\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})\\s+To\\s+(\\d{2}-[A-Za-z]{3}-\\d{4})",
+              "Period[\\s\\S]{0,40}?(\\d{2}-[A-Za-z]{3}-\\d{4})[\\s\\S]{0,20}?(\\d{2}-[A-Za-z]{3}-\\d{4})"
+            ]
           }
         }
       ]

@@ -14,11 +14,14 @@ import calendar
 import contextlib
 
 def safe_extract_page(page, pdf_bytes: bytes, page_idx: int) -> str:
+    txt = ""
     try:
         sink = io.StringIO()
         with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
             txt = page.extract_text(extraction_mode="layout") or ""
     except Exception:
+        pass
+    if not txt.strip():
         with fitz.open(stream=pdf_bytes, filetype="pdf") as doc:
             txt = doc[page_idx].get_text("text") or ""
     return txt.replace("\xa0", " ")
@@ -119,6 +122,7 @@ def match_account(head_text: str, compact: str, bank: dict):
     return None, "UnknownAccount", "UnknownAccount"
 
 def parse_pdf(pdf_bytes: bytes, bank: dict, fallback_date: str):
+    pdf_bytes = pdf_bytes.lstrip()
     all_pages = PdfReader(io.BytesIO(pdf_bytes)).pages
     full_text = "\n".join(safe_extract_page(p, pdf_bytes, i) for i, p in enumerate(all_pages))
     head_text = "\n".join(safe_extract_page(p, pdf_bytes, i) for i, p in enumerate(all_pages[:2]))
@@ -134,6 +138,7 @@ def parse_pdf(pdf_bytes: bytes, bank: dict, fallback_date: str):
     return matched_cfg, acct_clean, acct_display, start_date, end_date, end_date[:7], (f"{start_date}_to_{end_date}" if start_date != end_date else end_date), f"{start_date} to {end_date}", currency, balance_fmt
 
 def safe_extract_text(pdf_bytes: bytes) -> str:
+    pdf_bytes = pdf_bytes.lstrip()
     reader = PdfReader(BytesIO(pdf_bytes))
     return "\n".join(safe_extract_page(p, pdf_bytes, i) for i, p in enumerate(reader.pages))
 
